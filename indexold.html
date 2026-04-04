@@ -21,8 +21,12 @@
   --text-on-light: #0A0A0A;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+body { font-family: 'Outfit', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; cursor: none; }
 
+/* CUSTOM CURSOR */
+.cursor { position: fixed; width: 10px; height: 10px; background: var(--lime); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s, opacity .2s; }
+.cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid rgba(200,245,63,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform .12s ease-out, width .2s, height .2s; }
+body:hover .cursor { opacity: 1; }
 
 /* NAV */
 nav {
@@ -46,7 +50,7 @@ nav {
   background: var(--lime); color: var(--black); border: none;
   padding: 0.6rem 1.4rem; border-radius: 100px;
   font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600;
-  cursor: pointer; transition: transform 0.15s, background 0.15s; letter-spacing: 0.01em;
+  cursor: none; transition: transform 0.15s, background 0.15s; letter-spacing: 0.01em;
 }
 .nav-cta:hover { background: var(--lime-dark); transform: scale(1.03); }
 
@@ -100,9 +104,9 @@ nav {
 .hero-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
 .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 420px; font-weight: 300; }
 .hero-actions { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
-.btn-lime { background: var(--lime); color: var(--black); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; white-space: nowrap; }
+.btn-lime { background: var(--lime); color: var(--black); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 600; border: none; cursor: none; transition: all 0.2s; text-decoration: none; display: inline-block; white-space: nowrap; }
 .btn-lime:hover { background: var(--lime-dark); transform: translateY(-2px); }
-.btn-ghost-white { background: transparent; color: var(--white); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 400; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; white-space: nowrap; }
+.btn-ghost-white { background: transparent; color: var(--white); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 400; border: 1px solid rgba(255,255,255,0.15); cursor: none; text-decoration: none; display: inline-block; transition: all 0.2s; white-space: nowrap; }
 .btn-ghost-white:hover { border-color: rgba(255,255,255,0.4); }
 .hero-scroll {
   position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
@@ -135,7 +139,7 @@ nav {
 .room-card {
   background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
   overflow: hidden; transition: border-color 0.3s, transform 0.3s;
-  cursor: pointer;
+  cursor: none;
 }
 .room-card:hover { border-color: rgba(200,245,63,0.3); transform: translateY(-4px); }
 .room-card.featured { border-color: rgba(200,245,63,0.4); grid-row: span 2; }
@@ -161,7 +165,7 @@ nav {
 .room-per { font-size: 0.78rem; color: var(--muted); }
 .room-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 .rtag { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); padding: 0.22rem 0.65rem; border-radius: 100px; font-size: 0.7rem; font-weight: 500; }
-.room-btn { width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.room-btn { width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: none; transition: all 0.2s; }
 .room-btn:hover { background: var(--lime); color: var(--black); border-color: var(--lime); }
 
 /* LIFE SECTION */
@@ -248,9 +252,9 @@ nav {
 .cta-title { font-family: 'Unbounded', sans-serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; color: var(--black); letter-spacing: -0.04em; line-height: 1.05; position: relative; z-index: 1; margin-bottom: 1.5rem; }
 .cta-sub { font-size: 1rem; color: rgba(0,0,0,0.55); position: relative; z-index: 1; margin-bottom: 2.5rem; }
 .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
-.btn-black { background: var(--black); color: var(--white); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 600; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+.btn-black { background: var(--black); color: var(--white); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 600; border: none; cursor: none; text-decoration: none; display: inline-block; transition: all 0.2s; }
 .btn-black:hover { background: #222; transform: translateY(-2px); }
-.btn-outline-black { background: transparent; color: var(--black); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 500; border: 2px solid rgba(0,0,0,0.25); cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+.btn-outline-black { background: transparent; color: var(--black); padding: 1.1rem 2.5rem; border-radius: 100px; font-size: 0.92rem; font-weight: 500; border: 2px solid rgba(0,0,0,0.25); cursor: none; text-decoration: none; display: inline-block; transition: all 0.2s; }
 .btn-outline-black:hover { border-color: rgba(0,0,0,0.5); }
 
 /* CONTACT */
@@ -261,7 +265,7 @@ nav {
 .contact-info-item {}
 .ci-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.3rem; }
 .ci-val { font-size: 0.95rem; color: var(--white); font-weight: 400; }
-.wa-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: var(--white); padding: 0.8rem 1.5rem; border-radius: 100px; font-size: 0.85rem; font-weight: 600; text-decoration: none; margin-top: 2rem; transition: all 0.2s; cursor: pointer; }
+.wa-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: var(--white); padding: 0.8rem 1.5rem; border-radius: 100px; font-size: 0.85rem; font-weight: 600; text-decoration: none; margin-top: 2rem; transition: all 0.2s; cursor: none; }
 .wa-btn:hover { background: #1fa855; transform: translateY(-2px); }
 .contact-right { padding: 5rem 4rem; }
 .contact-right .section-title { font-size: 1.8rem; margin-bottom: 2rem; }
@@ -276,7 +280,7 @@ nav {
 .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(200,245,63,0.5); }
 .form-group select option { background: #1a1a1a; }
-.submit-btn { width: 100%; padding: 1rem; background: var(--lime); color: var(--black); border: none; border-radius: 100px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em; }
+.submit-btn { width: 100%; padding: 1rem; background: var(--lime); color: var(--black); border: none; border-radius: 100px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: none; transition: all 0.2s; letter-spacing: 0.02em; }
 .submit-btn:hover { background: var(--lime-dark); }
 
 /* FOOTER */
@@ -322,11 +326,15 @@ footer { background: #070707; padding: 3rem; border-top: 1px solid var(--card-bo
   .form-row{grid-template-columns:1fr;}
   footer{padding:2rem 1.5rem;}
   .footer-inner{grid-template-columns:1fr 1fr;}
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
 }
 </style>
 </head>
 <body>
 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
 
 <nav>
   <div class="logo">Bunk<span>Up</span></div>
@@ -352,7 +360,8 @@ footer { background: #070707; padding: 3rem; border-top: 1px solid var(--card-bo
   <div class="hero-blob"></div>
   <div class="hero-blob2"></div>
   <div class="hero-content">
-<h1 class="hero-title">
+    <div class="hero-badge"><span class="badge-dot"></span> Now accepting for June 2025 batch</div>
+    <h1 class="hero-title">
       Your campus<br>
       <span class="line2">life,</span>
       <span class="line3">upgraded.</span>
@@ -761,5 +770,16 @@ footer { background: #070707; padding: 3rem; border-top: 1px solid var(--card-bo
   </div>
 </footer>
 
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+(function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(animRing); })();
+document.querySelectorAll('a,button,.room-card,.life-card,.review-card,.amenity-block,.stat-block').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='16px'; cursor.style.height='16px'; ring.style.width='52px'; ring.style.height='52px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='10px'; cursor.style.height='10px'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+</script>
 </body>
 </html>
